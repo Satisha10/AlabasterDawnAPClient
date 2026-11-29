@@ -241,8 +241,9 @@
     "path": "/plots/swamp/states/swampRest/forceDaytime"
   },
   {
-    "op": "remove",
-    "path": "/plots/swamp/states/dngComplete/condition"
+    "op": "replace",
+    "path": "/plots/swamp/states/dngComplete/condition",
+    "value": []
   },
   {
     "op": "replace",
@@ -848,10 +849,6 @@
         },
         "centerGotKey": {
           "condition": [
-            {
-              "type": "OPEN_CHEST",
-              "chest": "swamp.swamp-dng.room-center-key"
-            }
           ],
           "offFlags": [],
           "onFlags": []
@@ -909,10 +906,6 @@
         },
         "d1GotKey": {
           "condition": [
-            {
-              "type": "OPEN_CHEST",
-              "chest": "swamp.swamp-dng.room-d1-key"
-            }
           ],
           "offFlags": [],
           "onFlags": []
@@ -960,10 +953,6 @@
         },
         "e2GotKey": {
           "condition": [
-            {
-              "type": "OPEN_CHEST",
-              "chest": "swamp.swamp-dng.room-e2-key"
-            }
           ],
           "offFlags": [],
           "onFlags": []

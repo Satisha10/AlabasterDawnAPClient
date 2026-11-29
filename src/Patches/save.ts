@@ -72,6 +72,16 @@ export class LoadTracker extends Injectable(Game) {
         }
         // TODO check seed and slot_name
         if (this.state == GAME_STATE.RUNNING) {
+            // Force a loadout switch: the weapons can start unequipped before that if you just opened the game, likely
+            // due to how starting weapons are given.
+            let curr = terra.g_player.combat.currentLoadout;
+            if (curr == 0) {
+                terra.g_player.combat.setLoadout(1);
+            }
+            else {
+                terra.g_player.combat.setLoadout(0);
+            }
+            terra.g_player.combat.setLoadout(curr);
             if (!client_data.is_save_valid) {
                 addMessage("The save that you loaded is either invalid or a vanilla save.");
                 addMessage("Load a valid AP save or make a new one to receive items and send locations.");
@@ -85,7 +95,7 @@ export class LoadTracker extends Injectable(Game) {
             else {
                 client_data.is_loaded = true;
                 client_data.giveStashedItems();
-                client_data.sendStashedLocations()
+                client_data.sendStashedLocations();
                 addDebug("Loading completed");
             }
         }

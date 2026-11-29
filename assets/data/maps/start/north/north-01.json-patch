@@ -51,7 +51,7 @@
             {
               "type": "SIGNPOST",
               "message": {
-                "en_US": "The boss is reduced to {c:3}level 20{c}.\nThe reward is {c:3}{v:ap.hint.start.north-01-3}{c}",
+                "en_US": "The boss is reduced to {c:3}level 20{c}.\nThe reward is {c:3}{v:ap.hint.start.north-01-3}{c}.",
                 "langID": 4456489
               },
               "style": "DEFAULT",

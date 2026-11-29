@@ -82,7 +82,7 @@ class APVars {
 
     checkLoc(loc_dat: string[]): boolean {
         // Return true if the location is checked in the multiworld or local storage.
-        let loc = loc_dat.join(".");
+        let loc = loc_dat.slice(2).join(".");
         let loc_id = loc_game_name_id.get(loc);
         if (loc_id == undefined) {
             addDebug(`Unknown location ${loc} in APVars`);
@@ -187,7 +187,7 @@ class APVars {
 
     getItemHint(loc_dat: string[]): string {
         // Return a text to show the usefulness of the item on the location.
-        let loc = loc_dat.join(".");
+        let loc = loc_dat.slice(2).join(".");
         let loc_id = loc_game_name_id.get(loc);
         let classification = client_data.scouted_locations.get(loc)
         if (classification == undefined) {
@@ -209,9 +209,9 @@ class APVars {
         }
         if (is_trap) {
             if (terra.g_options.get("fake_traps")) {
-                return "harmful";
+                return "improtant";  // Intentional typo for traps
             }
-            return "improtant";  // Intentional typo for traps
+            return "harmful";
         }
         return "not important"
     }
