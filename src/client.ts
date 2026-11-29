@@ -48,6 +48,7 @@ export function init_client() {
                 })
             }
         )
+        client_data.multiworld_seed = packet.seed_name;
     });
 
     client.socket.on("connected", (packet) => {
@@ -103,10 +104,10 @@ export function init_client() {
                 let player_loc = client_data.player_map.get(packet.item.player);
 
                 // Process text for the player names, depending on which one is the player
-                let text_player_item = packet.receiving == client_data.slot_id ? "Your" : `${player_item?.alias}'s`
-                let text_player_loc = packet.item.player == client_data.slot_id ? "" : ` (in ${player_loc?.alias}'s world)`
+                let text_player_item = packet.receiving == client_data.slot_id ? "Your" : `${player_item?.alias}'s`;
+                let text_player_loc = packet.item.player == client_data.slot_id ? "" : ` (in ${player_loc?.alias}'s world)`;
 
-                addMessage(`${text_player_item} ${item_name} is at ${loc_name}${text_player_loc}`)
+                addMessage(`${text_player_item} ${item_name} is at ${loc_name}${text_player_loc}`);
                 new Sound("media/audio/sfx/menu/cooking-lvl-up.wav", new SoundSettings({ volume: 0.8 })).play();
             }
         }
@@ -116,9 +117,9 @@ export function init_client() {
 
 // TODO Probably move this to another file
 interface GoalPlot {
-    plot: string
-    state: string
-    name: string
+    plot: string;
+    state: string;
+    name: string;
 }
 
 let goal_data: GoalPlot[] = [
@@ -134,6 +135,9 @@ class ClientData {
     url: string;
     slot_name: string;
     password: string;
+
+    saved_seed: string;
+    multiworld_seed: string;
 
     alias: string;
     slot_id: number;
@@ -151,9 +155,12 @@ class ClientData {
     deathLinkDeath: boolean;
 
     constructor() {
-        this.url = "ws://localhost:38281";  // TODO
+        this.url = "ws://localhost:38281";
         this.slot_name = "Player1";
         this.password = "";
+
+        this.saved_seed = "";
+        this.multiworld_seed = "";
 
         this.alias = "Player1";
         this.slot_id = 0;
@@ -275,6 +282,7 @@ class ClientData {
             url: this.url,
             slot_name: this.slot_name,
             password: this.password,
+            seed: this.saved_seed,
             last_item_index: this.last_item_index,
             checked_locations: this.checked_locations,
             // scouted_locations is a Map, so convert it to an array so it works with JSON
@@ -287,6 +295,7 @@ class ClientData {
         this.url = fetchSave(data.url, "localhost:38281", "url");
         this.slot_name = fetchSave(data.slot_name, "Player 1", "slot_name");
         this.password = fetchSave(data.password, "", "password");
+        this.saved_seed = fetchSave(data.seed, "", "seed");
         this.last_item_index = fetchSave(data.last_item_index, 0, "last_item_index");
         this.checked_locations = fetchSave(data.checked_locations, [], "checked_locations");
         this.scouted_locations = fetchSave(new Map(data.scouted_locations), new Map(), "scouted_locations");
@@ -294,6 +303,7 @@ class ClientData {
 
     resetState() {
         // Reset some client variables, called when going to the menu
+        this.saved_seed = "";
         this.last_item_index = 0;
         this.last_saved_index = 0;
         this.is_loaded = false;

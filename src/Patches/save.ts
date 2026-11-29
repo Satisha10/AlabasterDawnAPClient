@@ -65,6 +65,7 @@ export class LoadTracker extends Injectable(Game) {
                 is_new_game += 1;
                 return result;
             }
+            client_data.saved_seed = client_data.multiworld_seed;
             client_data.is_save_valid = true;
             initializeFile();
             is_new_game = 0
@@ -72,10 +73,16 @@ export class LoadTracker extends Injectable(Game) {
         // TODO check seed and slot_name
         if (this.state == GAME_STATE.RUNNING) {
             if (!client_data.is_save_valid) {
-                addMessage("The save that you loaded is either invalid or a vanilla save.")
-                addMessage("Load a valid AP save or make a new one to receive items and send locations.")
+                addMessage("The save that you loaded is either invalid or a vanilla save.");
+                addMessage("Load a valid AP save or make a new one to receive items and send locations.");
                 client_data.is_loaded = false;
-            } else {
+            } else if (client_data.saved_seed != client_data.multiworld_seed) {
+                addMessage("The save that you loaded seems to belong to a different multiworld.");
+                addMessage("Load the right save or make a new one to receive items and send locations.");
+                addDebug(`Saved seed: ${client_data.saved_seed} != Multiworld seed: ${client_data.multiworld_seed}`);
+                client_data.is_loaded = false;
+            }
+            else {
                 client_data.is_loaded = true;
                 client_data.giveStashedItems();
                 client_data.sendStashedLocations()
