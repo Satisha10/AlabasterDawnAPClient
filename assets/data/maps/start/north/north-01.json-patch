@@ -8,5 +8,60 @@
     "op": "replace",
     "path": "/entities/1823/levelMin",
     "value": 20
+  },
+  {
+    "op": "add",
+    "path": "/entities/3000",
+    "value": {
+      "type": "Interactible",
+      "pos": [
+        138,
+        44.875,
+        2
+      ],
+      "figure": "FIG:props.built.south-village#sign5",
+      "interAlign": {
+        "align": "TOP",
+        "off": [
+          0,
+          0,
+          1.5
+        ]
+      },
+      "interZCond": "SAME",
+      "states": [
+        {
+          "event": [
+            {
+              "type": "DO_ACTION",
+              "action": [
+                {
+                  "type": "TURN_TO",
+                  "target": [
+                    138,
+                    44.875,
+                    2
+                  ]
+                }
+              ],
+              "entity": {
+                "player": 1
+              }
+            },
+            {
+              "type": "SIGNPOST",
+              "message": {
+                "en_US": "The boss is reduced to {c:3}level 20{c}.\nThe reward is {c:3}{v:ap.hint.start.north-01-3}{c}",
+                "langID": 4456489
+              },
+              "style": "DEFAULT",
+              "textAlign": "CENTER"
+            }
+          ],
+          "interactType": "GRAB"
+        }
+      ],
+      "spawnCond": "!$ap.areas.valley.aether"
+    }
   }
 ]

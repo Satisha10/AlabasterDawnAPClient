@@ -60,9 +60,10 @@ class APVars {
 
         const accessor = terra.g_vars.registerAccessor("ap");
         accessor.add("areas", (keys: string[]) => this.checkAreaAccess(keys));
-        accessor.add("loc", (keys: string[]) => this.checkLoc(keys[2]));
+        accessor.add("loc", (keys: string[]) => this.checkLoc(keys));
         accessor.add("vars", (keys: string[]) => this.checkVars(keys[2]));
         accessor.add("area_prog", (keys: string[]) => this.getAreaProgressMessage(keys[2]));
+        accessor.add("hint", (keys: string[]) => this.getItemHint(keys));
     }
 
     checkAreaAccess(areas: string[]): boolean {
@@ -79,9 +80,9 @@ class APVars {
         return true;
     }
 
-    checkLoc(loc: string): boolean {
-        // TODO Handle locs with . in them (take slice and join with .)
+    checkLoc(loc_dat: string[]): boolean {
         // Return true if the location is checked in the multiworld or local storage.
+        let loc = loc_dat.join(".");
         let loc_id = loc_game_name_id.get(loc);
         if (loc_id == undefined) {
             addDebug(`Unknown location ${loc} in APVars`);
@@ -182,6 +183,37 @@ class APVars {
         }
         // slot_data.area_progression == "separate"
         return `Missing ${ui_names.get(area)} unlock.`
+    }
+
+    getItemHint(loc_dat: string[]): string {
+        // Return a text to show the usefulness of the item on the location.
+        let loc = loc_dat.join(".");
+        let loc_id = loc_game_name_id.get(loc);
+        let classification = client_data.scouted_locations.get(loc)
+        if (classification == undefined) {
+            return "unknown";
+        }
+
+        let is_prog = classification & 0b001;
+        let is_useful = classification & 0b010;
+        let is_trap = classification & 0b100;
+
+        if (is_prog && is_useful) {
+            return "very important";
+        }
+        if (is_prog) {
+            return "important";
+        }
+        if (is_useful) {
+            return "useful";
+        }
+        if (is_trap) {
+            if (terra.g_options.get("fake_traps")) {
+                return "harmful";
+            }
+            return "improtant";  // Intentional typo for traps
+        }
+        return "not important"
     }
 }
 

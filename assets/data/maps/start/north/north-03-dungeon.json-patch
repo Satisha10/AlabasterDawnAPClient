@@ -50,7 +50,7 @@
       "spawnCond": "!$ap.areas.valley.aether"
     }
   },
-    {
+  {
     "op": "add",
     "path": "/entities/3001",
     "value": {
@@ -67,7 +67,7 @@
       "spawnCond": "!$ap.areas.valley.aether"
     }
   },
-    {
+  {
     "op": "add",
     "path": "/entities/3002",
     "value": {
