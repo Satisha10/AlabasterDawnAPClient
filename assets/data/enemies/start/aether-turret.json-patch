@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/proxies/bubbleCore/action/0",
+    "value": {
+      "type": "REQUEST_PARTY_MANIPULATION",
+      "align": "CENTER",
+      "distance": [
+        8,
+        12
+      ]
+    }
+  }
+]

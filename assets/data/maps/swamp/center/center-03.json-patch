@@ -1,6 +1,11 @@
 [
   {
     "op": "replace",
+    "path": "/tags/DNG/cond",
+    "value": "$p.has.swampDng.getCryo && $p.has.ap_boss_mosscow.defeated"
+  },
+  {
+    "op": "replace",
     "path": "/entities/906/spawnCond",
     "value": "$tmp.bossGrass < 2 && !$p.has.ap_boss_mosscow.defeated"
   },
@@ -49,7 +54,7 @@
     "path": "/entities/1464/spawnCond",
     "value": "$p.has.ap_boss_mosscow.defeated && !$ap.loc.spear"
   },
-    {
+  {
     "op": "replace",
     "path": "/entities/1511/startCond",
     "value": "$p.has.ap_boss_mosscow.defeated && !$ap.loc.spear"
@@ -373,5 +378,115 @@
         "interactType": "GRAB"
       }
     ]
+  },
+  {
+    "op": "add",
+    "path": "/entities/3000",
+    "value": {
+      "type": "Interactible",
+      "spawnCond": "!$p.has.ap_boss_mosscow.defeated",
+      "pos": [
+        88,
+        112,
+        0
+      ],
+      "figure": "FIG:props.built.south-village#sign5",
+      "interAlign": {
+        "align": "TOP",
+        "off": [
+          0,
+          0,
+          1.5
+        ]
+      },
+      "interZCond": "SAME",
+      "states": [
+        {
+          "event": [
+            {
+              "type": "DO_ACTION",
+              "action": [
+                {
+                  "type": "TURN_TO",
+                  "target": [
+                    88,
+                    112,
+                    0
+                  ]
+                }
+              ],
+              "entity": {
+                "player": 1
+              }
+            },
+            {
+              "type": "SIGNPOST",
+              "message": {
+                "en_US": "The reward for the boss is {c:3}{v:ap.hint.spear}{c}.",
+                "langID": 4456489
+              },
+              "style": "DEFAULT",
+              "textAlign": "CENTER"
+            }
+          ],
+          "interactType": "GRAB"
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/entities/3001",
+    "value": {
+      "type": "Interactible",
+      "spawnCond": "!$p.has.ap_boss_mosscow.defeated",
+      "pos": [
+        55,
+        137,
+        0
+      ],
+      "figure": "FIG:props.built.south-village#sign5",
+      "interAlign": {
+        "align": "TOP",
+        "off": [
+          0,
+          0,
+          1.5
+        ]
+      },
+      "interZCond": "SAME",
+      "states": [
+        {
+          "event": [
+            {
+              "type": "DO_ACTION",
+              "action": [
+                {
+                  "type": "TURN_TO",
+                  "target": [
+                    55,
+                    137,
+                    0
+                  ]
+                }
+              ],
+              "entity": {
+                "player": 1
+              }
+            },
+            {
+              "type": "SIGNPOST",
+              "message": {
+                "en_US": "The reward for the boss is {c:3}{v:ap.hint.spear}{c}.",
+                "langID": 4456489
+              },
+              "style": "DEFAULT",
+              "textAlign": "CENTER"
+            }
+          ],
+          "interactType": "GRAB"
+        }
+      ]
+    }
   }
 ]

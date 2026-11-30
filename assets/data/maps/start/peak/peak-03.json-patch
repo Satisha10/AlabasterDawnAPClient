@@ -3,5 +3,353 @@
     "op": "replace",
     "path": "/tags/CL1/cond",
     "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/entities/566/event",
+    "value": [
+      {
+        "type": "DO_ACTION",
+        "action": [
+          {
+            "type": "NAV_TO_LINE",
+            "target1": [
+              62,
+              60.25,
+              2
+            ],
+            "target2": [
+              64.5,
+              62.75,
+              2
+            ]
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              68,
+              57.5,
+              2
+            ]
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              71.5,
+              55.5,
+              2
+            ]
+          },
+          {
+            "type": "TURN_TO",
+            "target": [
+              71.5,
+              39.75,
+              2
+            ]
+          }
+        ],
+        "entity": {
+          "player": 1
+        }
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "parallel": true,
+        "speed": 3,
+        "target": [
+          71.5,
+          54,
+          2
+        ],
+        "wait": true,
+        "waitSkip": 1,
+        "zoom": 1.25
+      },
+      {
+        "type": "WAIT_UNTIL_ACTION_DONE",
+        "entity": {
+          "player": 1
+        }
+      },
+      {
+        "type": "PAUSE_MUSIC",
+        "fadeOut": 3
+      },
+      {
+        "type": "TALK",
+        "char": "CHA:main#Juno>surprised",
+        "message": {
+          "en_US": "No...",
+          "langID": 1
+        },
+        "pos": "LEFT"
+      },
+      {
+        "type": "DO_ACTION",
+        "action": [
+          {
+            "type": "SET_SPEED",
+            "relative": 0.5
+          },
+          {
+            "type": "NAV_TO",
+            "precise": true,
+            "target": [
+              71.5,
+              40.5,
+              2
+            ]
+          }
+        ],
+        "entity": {
+          "player": 1
+        }
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "parallel": true,
+        "speed": 5,
+        "spline": "EASE_STRONG",
+        "target": [
+          71.5,
+          37.25,
+          6.5
+        ],
+        "waitSkip": 0.5,
+        "zoomOut": 8.5
+      },
+      {
+        "type": "WAIT",
+        "time": 2
+      },
+      {
+        "type": "UNLOCK_LANDMARK",
+        "landmarkID": "start-silver-peak"
+      },
+      {
+        "type": "SHOW_STACKED_TOP_MSG"
+      },
+      {
+        "type": "WAIT",
+        "time": 3
+      },
+      {
+        "type": "TALK",
+        "char": "CHA:main#Juno>sadDown",
+        "message": {
+          "en_US": "It's everywhere...",
+          "langID": 40
+        },
+        "pos": "LEFT"
+      },
+      {
+        "type": "DO_ACTION",
+        "action": [
+          {
+            "type": "WAIT",
+            "time": 0.5
+          },
+          {
+            "type": "HEAD_ROT_TO",
+            "speed": 0.25,
+            "target": [
+              80.75,
+              6.75,
+              -16
+            ]
+          }
+        ],
+        "entity": {
+          "player": 1
+        },
+        "keepStateAfter": true
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "parallel": true,
+        "speed": 2,
+        "target": [
+          71.5,
+          37.25,
+          6.5
+        ],
+        "wait": true,
+        "waitSkip": 0.4,
+        "xRotate": 5,
+        "zRotate": 15
+      },
+      {
+        "type": "TALK",
+        "beep": "SAD",
+        "char": "CHA:main#Juno>shout",
+        "message": {
+          "en_US": "Even the {c:3}Tree of Life{c}...",
+          "langID": 50
+        },
+        "pos": "LEFT"
+      },
+      {
+        "type": "TALK",
+        "char": "CHA:main#Juno>frustrated",
+        "message": {
+          "en_US": "It's all cursed...",
+          "langID": 51
+        },
+        "pos": "LEFT"
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "speed": "INSTANT",
+        "target": [
+          71.5,
+          41.5,
+          5
+        ],
+        "wait": true,
+        "xRotate": 25,
+        "zoom": 2
+      },
+      {
+        "type": "SET_ANALOG_FILTER_MIX",
+        "duration": 0.2,
+        "filmMix": 0,
+        "spline": "EASE_IN_OUT"
+      },
+      {
+        "type": "SET_OVERLAY",
+        "alpha": 0,
+        "color": "WHITE",
+        "time": 2
+      },
+      {
+        "type": "UPDATE_CHAR_FIGURES"
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "speed": 4,
+        "target": [
+          71.5,
+          41.5,
+          5
+        ],
+        "xRotate": 10,
+        "zoom": 1.5
+      },
+      {
+        "type": "WAIT",
+        "time": 2
+      },
+      {
+        "type": "DO_ACTION",
+        "action": [
+          {
+            "type": "SET_SPEED",
+            "relative": 0.4
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              71.25,
+              52.5,
+              2
+            ]
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              68.25,
+              57.75,
+              2
+            ]
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              62,
+              62.75,
+              2
+            ]
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              56.5,
+              66.5,
+              2
+            ]
+          },
+          {
+            "type": "NAV_TO",
+            "target": [
+              42.5,
+              72.5,
+              2
+            ]
+          },
+          {
+            "type": "FACE_TO_DIR",
+            "direction": "WEST"
+          }
+        ],
+        "entity": {
+          "player": 1
+        }
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "speed": 5,
+        "target": [
+          71.5,
+          59.75,
+          6
+        ]
+      },
+      {
+        "type": "WAIT",
+        "time": 1
+      },
+      {
+        "type": "SET_CAMERA_TARGET",
+        "parallel": true,
+        "speed": 12,
+        "target": [
+          44.25,
+          74.75,
+          6
+        ]
+      },
+      {
+        "type": "SUBMIT_EVENT"
+      },
+      {
+        "type": "RESUME_DEFAULT_MUSIC",
+        "fadeIn": 3
+      },
+      {
+        "type": "SHOW_QUEST_COMPLETE",
+        "plot": "silverPeak",
+        "submit": false
+      },
+      {
+        "type": "RESET_CAMERA",
+        "speed": "NORMAL"
+      },
+      {
+        "type": "WAIT",
+        "time": 0.4
+      },
+      {
+        "type": "DO_ACTION",
+        "action": [
+          {
+            "type": "CLEAR_ANIMATION"
+          }
+        ],
+        "entity": {
+          "player": 1
+        }
+      }
+    ]
   }
 ]

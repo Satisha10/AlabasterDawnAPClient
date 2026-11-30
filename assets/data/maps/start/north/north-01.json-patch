@@ -61,7 +61,9 @@
           "interactType": "GRAB"
         }
       ],
-      "spawnCond": "!$ap.areas.valley.aether"
+      "tags": [
+        "!NAC"
+      ]
     }
   }
 ]

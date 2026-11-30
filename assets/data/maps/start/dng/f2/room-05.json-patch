@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/vars/tmp/wiseLearning/default",
+    "value": 1
+  }
+]
