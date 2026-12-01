@@ -2,9 +2,11 @@
 
 The implementation is still early in development. You might encounter minor issues, but it appears to be quite stable. Please report any issue that you encounter ! (on Discord or in this repository)
 
-If you have any questions, ideas or bug reports, feel free to ask in the [implementation thread](https://discord.com/channels/731205301247803413/1487693744177152030) of the AP discord.
+If you have any questions, ideas or bug reports, feel free to ask in the [implementation thread](https://discord.com/channels/731205301247803413/1487693744177152030) of the AP Discord server.
 
-The latest release includes the content from the 0.2.X versions of the game.
+The latest release includes the content from the 0.2.0-X versions of the game.
+
+This project doesn't use AI and I will reject contributions that use it. You can find the full [AI usage disclosure](https://discord.com/channels/731205301247803413/1487693744177152030/1550234114236620801) on the Discord thread.
 
 ## Setup
 
@@ -27,13 +29,13 @@ Launch the game as usual, which should open the Project Selene modloader with th
 
 ### Updating the mod (or if you already have the modloader)
 
-Download the `APClient.mod.zip` file from the [releases](https://github.com/Satisha10/AlabasterDawnAPClient/releases/latest) and copy it **without extracting it** in the `mods` folder loacted in the game files.
+Download the `APClient.mod.zip` file from the [releases](https://github.com/Satisha10/AlabasterDawnAPClient/releases/latest) and copy it **without extracting it** in the `mods` folder located in the game files.
 
 ## Effects of the randomizer
 
 All of this is subject to changes as the development of this implementation (and of the base game) continues.
 
-The goal is currently to weave all nests (3: Koro Valley, Eternal Spring, Aurun Plains) and spires (2: Trial of Aether, Cryo).
+The **goal** is currently to **weave a specific amount of Nyx Nests and Spires**, which can be configured with the `weave_goal` option.
 
 ### Global changes
 
@@ -44,42 +46,36 @@ The goal is currently to weave all nests (3: Koro Valley, Eternal Spring, Aurun 
 ### Locations
 
 - Chests
-- Nyx nests and spires
+- Nyx Nests and Spires
 - Quests (main and side quests)
-- Weapons and elements
+- Weapons and aspects
 
 ### Items
 
-- Weapons and elements
+- Weapons and aspects
 - Community levels
-- Areas unlock (Dungeon keys, and remove some roadblocks like the water level for the dungeon or the bridges in Koro Valley)
+- Areas unlock (Progressive Area unlocks or separated items for each area)
+- Party members
 - Gems (major gems, and constructs for minor gems)
 - Divine arts
-- Essences
+- Essences and ingredients
 - Dish recipes
 
 ### Notes
 
 - Yaml-less Universal Tracker is supported.
-- The game mod adds option to change some game behaviors or enable deathlink.
+- The game mod adds option to change some game behaviors or enable DeathLink.
 - If you want to play the vanilla game, remove the `package.json` file, and rename `package-vanilla.json` to `package.json`. Removing mods from the `mods` folder will also work.
 - The AP World source code is on [another repository](https://github.com/Satisha10/Archipelago_wotw/tree/alabaster-dawn/worlds/alabaster_dawn).
 
 ## Planned features (in no particular order)
 
-- Automatically connect when loading a save file, and check that it is the same multiworld
+- Automatically connect when loading a save file
 - Collect locations already checked in the server
-- Progressive area unlocks
-- Progressive gems
-- Start with random weapons
-- Options to add locations for cooking dishes, crafting gems
+- Options to add locations for cooking dishes, crafting gems, gathering ingredients
 - Randomize quest rewards and offerings (and scout the rewards)
 - Combat balancing
 - Random spawn
 - Show the archipelago messages using the game UI
 - Add a text client
 - In-game logic tracker (maybe, and not anytime soon)
-
-## Known issues
-
-- The quests **The Fervor of Youth** and **Quick Quickwood Query** have some fights that are missing.
