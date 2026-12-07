@@ -176,6 +176,11 @@
   },
   {
     "op": "replace",
+    "path": "/plots/flowerBoss1/states/gotHammer/condition",
+    "value": []
+  },
+  {
+    "op": "replace",
     "path": "/plots/ch1b/states/prepare-built/condition",
     "value": []
   },
@@ -848,8 +853,7 @@
           "onFlags": []
         },
         "centerGotKey": {
-          "condition": [
-          ],
+          "condition": [],
           "offFlags": [],
           "onFlags": []
         }
@@ -905,8 +909,7 @@
           "onFlags": []
         },
         "d1GotKey": {
-          "condition": [
-          ],
+          "condition": [],
           "offFlags": [],
           "onFlags": []
         }
@@ -952,8 +955,7 @@
           "onFlags": []
         },
         "e2GotKey": {
-          "condition": [
-          ],
+          "condition": [],
           "offFlags": [],
           "onFlags": []
         },
