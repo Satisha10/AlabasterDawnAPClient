@@ -180,5 +180,255 @@
       },
       "type": "LABEL"
     }
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.east.east-01/tags/CL1/cond",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.east.east-02/tags/CL1/cond",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-04/tags/RHB/cond",
+    "value": "$p.has.ricefarm.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-04/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-03/tags/Rff/cond",
+    "value": "$p.has.ricefarm.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-03/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-02/tags/P1C/cond",
+    "value": "$p.has.flowerBoss1.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-02/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-07/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-05/tags/BRG/cond",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-05/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-06/tags/BR1/cond",
+    "value": "$p.has.quickwood.bridgeBuilt && $ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-06/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1 && $p.has.quickwood.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-01/tags/br1/cond",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-01/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-01/tags/CL2/cond",
+    "value": "$p.has.ap_lyhamn.cl2"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.north.north-01/tags/CL1/cond",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-01-center/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-01-center/tags/CL2/cond",
+    "value": "$p.has.ap_lyhamn.cl2"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-01-center/tags/CL3/cond",
+    "value": "$p.has.ap_lyhamn.cl3"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.south.south-02-nest/tags/Nat/cond",
+    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.south.south-02-nest/tags/CL1/cond",
+    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.south.south-02-nest/tags/Tra/cond",
+    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.peak.peak-01/tags/Rff/cond",
+    "value": "$p.has.ricefarm.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.peak.peak-03/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.peak.peak-02/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1 && $p.has.silverPeak.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.south.south-01-bamboo/tags/BRD/cond",
+    "value": "$p.has.quickwood.end"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-02-beach/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-02-beach/tags/CL2/cond",
+    "value": "$p.has.ap_lyhamn.cl2"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-02-beach/tags/CL3/cond",
+    "value": "$p.has.ap_lyhamn.cl3"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-03-garden/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-03-garden/tags/CL2/cond",
+    "value": "$p.has.ap_lyhamn.cl2"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.village.village-03-garden/tags/CL3/cond",
+    "value": "$p.has.ap_lyhamn.cl3"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-08-mesa/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.center.center-08-mesa/tags/CL2/cond",
+    "value": "$p.has.ap_lyhamn.cl2"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/start.north.north-02-bridge/tags/CL1/cond",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/swamp.center.center-08/tags/Nat/cond",
+    "value": "true"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/maps/swamp.center.center-08/tags/BR1/cond",
+    "value": "true"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/7/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/8/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/9/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/10/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/11/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/12/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/13/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/14/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/15/condition",
+    "value": "$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/16/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/17/condition",
+    "value": "$ap.vars.valley_bridges"
+  },
+  {
+    "op": "replace",
+    "path": "/areas/main/floors/main/drawables/18/condition",
+    "value": "$p.has.ap_lyhamn.cl1"
   }
 ]
