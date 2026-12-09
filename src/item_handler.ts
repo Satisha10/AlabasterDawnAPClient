@@ -70,7 +70,9 @@ export function giveGameItem(item: Item) {
     else if (item_data.name.startsWith("PARTY:")) {
         let member = item_data.name.substring("PARTY:".length);
         // @ts-ignore TypeScript complains about the get property
-        terra.g_party.addPartyMember(terra.PartyMember.get(member))
+        let member_data = terra.PartyMember.get(member);
+        // member_data must not be fetched inside the function call, else it makes an internal crash. No idea why.
+        terra.g_party.addPartyMember(member_data);
     }
     else if (item_data.name == "Divine Connection") {
         item_flags.gaveSync();
