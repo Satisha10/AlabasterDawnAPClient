@@ -374,7 +374,7 @@
   {
     "op": "replace",
     "path": "/areas/main/floors/main/drawables/7/condition",
-    "value": "$ap.vars.valley_bridges"
+    "value": "$p.has.ap_lyhamn.cl1"
   },
   {
     "op": "replace",
@@ -399,7 +399,7 @@
   {
     "op": "replace",
     "path": "/areas/main/floors/main/drawables/12/condition",
-    "value": "$ap.vars.valley_bridges"
+    "value": "$p.has.quickwood.end"
   },
   {
     "op": "replace",
@@ -414,7 +414,7 @@
   {
     "op": "replace",
     "path": "/areas/main/floors/main/drawables/15/condition",
-    "value": "$p.has.ap_lyhamn.cl1"
+    "value": "$ap.vars.valley_bridges"
   },
   {
     "op": "replace",
@@ -429,6 +429,6 @@
   {
     "op": "replace",
     "path": "/areas/main/floors/main/drawables/18/condition",
-    "value": "$p.has.ap_lyhamn.cl1"
+    "value": "$ap.vars.valley_bridges"
   }
 ]
