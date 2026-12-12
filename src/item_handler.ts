@@ -5,10 +5,44 @@ import {addMessage, addDebug} from "./doc";
 import {item_name_data} from "./item_id_gamedata";
 import {item_flags, client_data, slot_data} from "./client";
 import {ap_vars} from "./ap_vars";
+import {fetchSave} from "./utils";
 
 // Flag, set to true while executing equipWeaponsForElement to allow multi-equip
 // That way, the other elements in the loadouts are not affected by receiving an element
 export let imposeMultiEquip = false;
+
+interface PlotState {
+    plot: string;
+    state: string;
+}
+
+class PlotProgressLoad {
+    plots: PlotState[];
+
+    constructor() {
+        this.plots = [];
+    }
+
+    addCachedPlot(plot: string, state: string) {
+        this.plots.push({plot: plot, state: state})
+    }
+
+    resetPlots() {
+        this.plots = [];
+    }
+
+    exportState(): Object {
+        return {
+            plots: this.plots,
+        }
+    }
+
+    importState(data: any) {
+        this.plots = fetchSave(data.plots, [], "plots")
+    }
+}
+
+export const plot_progress_load = new PlotProgressLoad();
 
 export function giveGameItem(item: Item) {
     let item_data = item_name_data.get(item.id);
@@ -90,8 +124,7 @@ export function giveGameItem(item: Item) {
     }
     else if (item_data.name.startsWith("CL:")) {
         let area = item_data.name.substring("CL:".length);
-        addDebug(`Progress community level for ${area}`);
-        terra.g_plot.progressPlotToStateC("ap_lyhamn", "cl1");  // TODO Progress "ap_" + area
+        plot_progress_load.addCachedPlot("ap_lyhamn", "cl1");  // TODO Progress "ap_" + area
     }
     else if (item_data.name.startsWith("AREA:")) {
         let type = item_data.name.substring("AREA:".length);

@@ -17,6 +17,7 @@ import {addDebug, addMessage} from "../doc";
 import {initializeFile} from "../file_init";
 import {connect_menu} from "../connect_menu";
 import {ap_vars} from "../ap_vars";
+import {plot_progress_load} from "../item_handler";
 
 // If non-zero, count the number of times the loaded occurs, and only call initializeFile at a specific time
 let is_new_game = 0;
@@ -30,6 +31,7 @@ export class SaveAPData extends Injectable(SaveFile) {
         if (this.id != -1000) {  // System data: don't save there
             this.data["ap_data"] = client_data.exportState();
             this.data["ap_vars"] = ap_vars.exportState();
+            this.data["ap_cached"] = plot_progress_load.exportState();
         }
         return super.saveData(...args);
     }
@@ -41,6 +43,16 @@ export class SaveAPData extends Injectable(SaveFile) {
 
 
 export class LoadTracker extends Injectable(Game) {
+    loadMap(...args: unknown[]) {
+        if (this.state != GAME_STATE.MAP_BUILDING) {  // Map will get loaded
+            for (let plot of plot_progress_load.plots) {
+                terra.g_plot.progressPlotToStateC(plot.plot, plot.state);
+                addDebug(`Progressed CL ${plot.plot}.${plot.state}`);
+            }
+            plot_progress_load.resetPlots();
+        }
+        return super.loadMap(...args);
+    }
     onLoadingComplete(...args: unknown[]) {
         let result = super.onLoadingComplete(...args);
         let save_id = terra.g_storage.getLastSave();
@@ -48,6 +60,7 @@ export class LoadTracker extends Injectable(Game) {
             try {
                 client_data.importState(terra.g_storage.files[save_id].data.ap_data);
                 ap_vars.importState(terra.g_storage.files[save_id].data.ap_vars);
+                plot_progress_load.importState(terra.g_storage.files[save_id].data.ap_cached);
                 should_load_data = false;
                 client_data.is_save_valid = true;
             }
@@ -180,6 +193,7 @@ export class ReturnMenu extends Injectable(SceneManager) {
         connect_menu.show();
         client_data.resetState();
         ap_vars.resetState();
+        plot_progress_load.resetPlots();
         // TODO disconnect from multiworld
         return super.goToTitle(...args);
     }
