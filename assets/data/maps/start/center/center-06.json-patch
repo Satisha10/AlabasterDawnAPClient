@@ -7,7 +7,14 @@
   {
     "op": "replace",
     "path": "/tags/CL1/cond",
-    "value": "$p.has.ap_lyhamn.cl1 && $p.has.quickwood.end"
+    "value": "$p.has.ap_lyhamn.cl1 && $p.has.quickwood.end && !$tmp.finishedQuickwood"
+  },
+  {
+    "op": "add",
+    "path": "/vars/tmp/finishedQuickwood",
+    "value": {
+      "default": false
+    }
   },
   {
     "op": "replace",
@@ -57,6 +64,12 @@
           "camera": "NO_CAMERA",
           "condition": "$p.has.quickwood.pathBackFightFinal && !$p.has.quickwood.end",
           "event": [
+            {
+              "type": "VAR_BOOL",
+              "changeType": "set",
+              "value": true,
+              "varName": "tmp.finishedQuickwood"
+            },
             {
               "type": "PROGRESS_PLOT",
               "plotState": "quickwood.end"
@@ -136,7 +149,7 @@
       }
     ]
   },
-    {
+  {
     "op": "remove",
     "path": "/entities/1854"
   },

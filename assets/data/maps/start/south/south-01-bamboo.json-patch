@@ -21,6 +21,10 @@
   },
   {
     "op": "remove",
+    "path": "/entities/969"
+  },
+  {
+    "op": "remove",
     "path": "/entities/1646"
   },
   {
