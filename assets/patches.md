@@ -7,6 +7,7 @@
 - Most conditions on main quests in Koro valley (ex: Branching Out, rice fields quest) are changed to the quest instead of rebuilding Lyhamn.
 - Make Valley bridges and lower water level linked to an item (that is currently enabled by default).
 - Weapons are changed to having the plot state instead of being exactly at the state, and they are activable only if the location isn't checked. The cutscenes where Juno equips and tries the weapon are removed.
+- Sometimes tags involve a custom temporary variable (`tmp.<NAME>`). This is to avoid some tags changing while on the map, which causes enemies that rely on this tag to spawn as defeated and thus can skip fights.
 
 ### Usual changes
 - Add locks between areas, which consist of a barrier, blocking the transition, and adding a signpost to indicate how to access the area. This uses a custom variable system (see `src/ap_vars`) to fetch this data dynamically.
