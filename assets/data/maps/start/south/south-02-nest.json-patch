@@ -16,17 +16,24 @@
   {
     "op": "replace",
     "path": "/tags/Nat/cond",
-    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1"
+    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1 && !$tmp.nestWeave"
   },
   {
     "op": "replace",
     "path": "/tags/CL1/cond",
-    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1"
+    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1 && !$tmp.nestWeave"
   },
   {
     "op": "replace",
     "path": "/tags/Tra/cond",
-    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1"
+    "value": "$p.has.ap_nest_valley.weaved && $p.has.ap_lyhamn.cl1 && !$tmp.nestWeave"
+  },
+  {
+    "op": "add",
+    "path": "/vars/tmp/nestWeave",
+    "value": {
+      "default": false
+    }
   },
   {
     "op": "add",
@@ -84,6 +91,12 @@
         "entity": {
           "player": 1
         }
+      },
+      {
+        "type": "VAR_BOOL",
+        "changeType": "set",
+        "value": true,
+        "varName": "tmp.nestWeave"
       },
       {
         "type": "SET_CAMERA_TARGET",
