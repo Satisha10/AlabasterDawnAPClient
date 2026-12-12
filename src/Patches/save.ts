@@ -17,7 +17,8 @@ import {addDebug, addMessage} from "../doc";
 import {initializeFile} from "../file_init";
 import {connect_menu} from "../connect_menu";
 import {ap_vars} from "../ap_vars";
-import {plot_progress_load} from "../item_handler";
+import {cache_map_load} from "../item_handler";
+import {fetchSave} from "../utils";
 
 // If non-zero, count the number of times the loaded occurs, and only call initializeFile at a specific time
 let is_new_game = 0;
@@ -31,7 +32,7 @@ export class SaveAPData extends Injectable(SaveFile) {
         if (this.id != -1000) {  // System data: don't save there
             this.data["ap_data"] = client_data.exportState();
             this.data["ap_vars"] = ap_vars.exportState();
-            this.data["ap_cached"] = plot_progress_load.exportState();
+            this.data["ap_cached"] = cache_map_load.exportState();
         }
         return super.saveData(...args);
     }
@@ -43,24 +44,26 @@ export class SaveAPData extends Injectable(SaveFile) {
 
 
 export class LoadTracker extends Injectable(Game) {
+    // Just before map is loaded
     loadMap(...args: unknown[]) {
         if (this.state != GAME_STATE.MAP_BUILDING) {  // Map will get loaded
-            for (let plot of plot_progress_load.plots) {
+            for (let plot of cache_map_load.plots) {
                 terra.g_plot.progressPlotToStateC(plot.plot, plot.state);
                 addDebug(`Progressed CL ${plot.plot}.${plot.state}`);
             }
-            plot_progress_load.resetPlots();
+            cache_map_load.resetPlots();
         }
         return super.loadMap(...args);
     }
+    // After map is loaded
     onLoadingComplete(...args: unknown[]) {
         let result = super.onLoadingComplete(...args);
         let save_id = terra.g_storage.getLastSave();
         if (terra.g_storage.files[save_id]?.data?.ap_data && should_load_data) {
             try {
-                client_data.importState(terra.g_storage.files[save_id].data.ap_data);
-                ap_vars.importState(terra.g_storage.files[save_id].data.ap_vars);
-                plot_progress_load.importState(terra.g_storage.files[save_id].data.ap_cached);
+                client_data.importState(fetchSave(terra.g_storage.files[save_id].data.ap_data, {}, "ap_data"));
+                ap_vars.importState(fetchSave(terra.g_storage.files[save_id].data.ap_vars, {}, "ap_vars"));
+                cache_map_load.importState(fetchSave(terra.g_storage.files[save_id].data.ap_cached, {}, "ap_cached"));
                 should_load_data = false;
                 client_data.is_save_valid = true;
             }
@@ -83,7 +86,6 @@ export class LoadTracker extends Injectable(Game) {
             initializeFile();
             is_new_game = 0
         }
-        // TODO check seed and slot_name
         if (this.state == GAME_STATE.RUNNING) {
             // Force a loadout switch: the weapons can start unequipped before that if you just opened the game, likely
             // due to how starting weapons are given.
@@ -99,7 +101,7 @@ export class LoadTracker extends Injectable(Game) {
                 addMessage("The save that you loaded is either invalid or a vanilla save.");
                 addMessage("Load a valid AP save or make a new one to receive items and send locations.");
                 client_data.is_loaded = false;
-            } else if (client_data.saved_seed != client_data.multiworld_seed) {
+            } else if (client_data.saved_seed != client_data.multiworld_seed) {  // TODO Also check slot name ?
                 addMessage("The save that you loaded seems to belong to a different multiworld.");
                 addMessage("Load the right save or make a new one to receive items and send locations.");
                 addDebug(`Saved seed: ${client_data.saved_seed} != Multiworld seed: ${client_data.multiworld_seed}`);
@@ -193,7 +195,7 @@ export class ReturnMenu extends Injectable(SceneManager) {
         connect_menu.show();
         client_data.resetState();
         ap_vars.resetState();
-        plot_progress_load.resetPlots();
+        cache_map_load.resetPlots();
         // TODO disconnect from multiworld
         return super.goToTitle(...args);
     }

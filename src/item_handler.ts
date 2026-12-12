@@ -16,7 +16,8 @@ interface PlotState {
     state: string;
 }
 
-class PlotProgressLoad {
+class CacheMapLoad {
+    // Store items that must be given at a specific time (ex: during screen transition) to avoid unwanted effects
     plots: PlotState[];
 
     constructor() {
@@ -42,7 +43,7 @@ class PlotProgressLoad {
     }
 }
 
-export const plot_progress_load = new PlotProgressLoad();
+export const cache_map_load = new CacheMapLoad();
 
 export function giveGameItem(item: Item) {
     let item_data = item_name_data.get(item.id);
@@ -105,8 +106,18 @@ export function giveGameItem(item: Item) {
         let member = item_data.name.substring("PARTY:".length);
         // @ts-ignore TypeScript complains about the get property
         let member_data = terra.PartyMember.get(member);
-        // member_data must not be fetched inside the function call, else it makes an internal crash. No idea why.
-        terra.g_party.addPartyMember(member_data);
+        if (member_data != undefined) {
+            terra.g_party.addPartyMember(member_data);
+        }
+        else {  // Delay adding the party member if it failed the first time (probably due to file not loading immediately)
+            setTimeout(() => {
+                // @ts-ignore TypeScript complains about the get property
+                member_data = terra.PartyMember.get(member);
+                terra.g_party.addPartyMember(member_data);
+            }, 2000);
+        }
+
+
     }
     else if (item_data.name == "Divine Connection") {
         item_flags.gaveSync();
@@ -123,8 +134,9 @@ export function giveGameItem(item: Item) {
         }
     }
     else if (item_data.name.startsWith("CL:")) {
+        // Community levels are given during screen transitions to avoid changing map tags and conditions, which causes enemies to not be there
         let area = item_data.name.substring("CL:".length);
-        plot_progress_load.addCachedPlot("ap_lyhamn", "cl1");  // TODO Progress "ap_" + area
+        cache_map_load.addCachedPlot("ap_lyhamn", "cl1");  // TODO Progress "ap_" + area
     }
     else if (item_data.name.startsWith("AREA:")) {
         let type = item_data.name.substring("AREA:".length);
