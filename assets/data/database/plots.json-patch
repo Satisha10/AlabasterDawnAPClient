@@ -252,7 +252,7 @@
   },
   {
     "op": "replace",
-    "path": "/combat/3",
+    "path": "/combat/levels/3",
     "value": {
       "areas": [
         {
