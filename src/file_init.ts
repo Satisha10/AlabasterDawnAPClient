@@ -43,6 +43,8 @@ export function initializeFile() {
         terra.g_player.inventory.addItem("loadout-ext-1");
         terra.g_player.inventory.addItem("loadout-ext-2");
         terra.g_player.inventory.addItem("attractor");
+        terra.g_player.inventory.addItem("eggscalibur");
+        terra.g_player.inventory.addItem("anti-fall-device");
         terra.g_player.inventory.toggleRelic("speed-run");
         terra.g_player.inventory.toggleRelic("attractor");
     }
