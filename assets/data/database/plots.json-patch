@@ -257,26 +257,28 @@
       "areas": [
         {
           "area": "start-dng",
-          "level": 9
+          "lvlAdd": 4
         },
         {
           "area": "start-sub-dng-1",
-          "level": 10
+          "lvlAdd": 3
+        },
+        {
+          "area": "swamp-dng",
+          "lvlAdd": 7
         }
       ],
       "condition": "$p.has.ch2.natureReturn",
-      "level": 13,
+      "level": 5,
+      "minLevel": 3,
+      "refRank": "START_BASE",
       "regions": [
         {
-          "level": 5,
-          "region": "start"
-        },
-        {
-          "level": 14,
+          "lvlAdd": 6,
           "region": "hub"
         },
         {
-          "level": 17,
+          "lvlAdd": 6,
           "region": "swamp"
         }
       ]
