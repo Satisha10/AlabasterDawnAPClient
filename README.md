@@ -4,7 +4,7 @@ The implementation is still early in development. You might encounter minor issu
 
 If you have any questions, ideas or bug reports, feel free to ask in the [implementation thread](https://discord.com/channels/731205301247803413/1487693744177152030) of the AP Discord server.
 
-The latest release includes the content from the 0.2.0-X versions of the game.
+The latest release includes the content from the 0.2.1-X versions of the game.
 
 This project doesn't use AI and I will reject contributions that use it. You can find the full [AI usage disclosure](https://discord.com/channels/731205301247803413/1487693744177152030/1550234114236620801) on the Discord thread.
 
