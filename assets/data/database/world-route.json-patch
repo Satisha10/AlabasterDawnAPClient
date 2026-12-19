@@ -1,0 +1,17 @@
+[
+  {
+    "op": "replace",
+    "path": "/chars/quickwoodDelivery0/condition",
+    "value": "$p.has.quickwood.end && !$p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/chars/quickwoodDelivery1/condition",
+    "value": "$p.has.quickwood.end && $p.has.ap_lyhamn.cl1"
+  },
+  {
+    "op": "replace",
+    "path": "/chars/riceDelivery1/condition",
+    "value": "$p.has.ricefarm.end && $p.has.ap_lyhamn.cl1"
+  }
+]
