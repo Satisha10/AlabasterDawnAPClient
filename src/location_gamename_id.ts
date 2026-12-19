@@ -16,6 +16,7 @@ export const loc_game_name_id = new Map<string, number>([
     ["spear", 9],
     ["Cryo", 10],
     ["swamp.bossDefeated", 11],
+    ["hubInn.nestCleared", 12],
     ["hub.west-01-1", 330],
     ["hub.west-01-2", 349],
     ["hub.south-01-1", 331],
@@ -37,6 +38,9 @@ export const loc_game_name_id = new Map<string, number>([
     ["hub.town-south-1", 346],
     ["hub.bridge-01-1", 347],
     ["hub.bridge-01-puzzle-01", 348],
+    ["hub.south-05-1", 351],
+    ["hub.hubInn-room-02", 352],
+    ["hub.hubInn-final", 353],
     ["start.center-01-1", 200],
     ["start.center-01-2", 201],
     ["start.center-01-3", 202],
@@ -124,6 +128,7 @@ export const loc_game_name_id = new Map<string, number>([
     ["swamp.swamp-dng.room-a4-2", 457],
     ["swamp.swamp-dng.room-d1-key", 458],
     ["swamp.swamp-dng.room-e2-key", 459],
+    ["swamp.lake-01", 460],
     ["ration-basic", 2000],
     ["ration-ring", 2001],
     ["scrambled-egg", 2002],
@@ -152,6 +157,8 @@ export const loc_game_name_id = new Map<string, number>([
     ["bathHouse1", 1510],
     ["hotHeadLad1", 1511],
     ["lakeFish1", 1512],
+    ["hubInn", 1513],
+    ["fishing1", 1514],
 ]);
 
 export const loc_id_game_name = new Map<number, string>(Array.from(loc_game_name_id, ([key, value]) => [value, key]));
