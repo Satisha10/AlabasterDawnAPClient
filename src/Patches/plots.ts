@@ -39,7 +39,8 @@ export class PlotProgress extends Injectable(Plot) {
             "ap_nest_plains.weaved",
             "subDungeonMesa.nestCleared",
             "ap_spire_aether.weaved",
-            "swamp.bossDefeated"
+            "swamp.bossDefeated",
+            "hubInn.nestCleared",
         ].includes(plot_name)) {
             client.check(<number>loc_game_name_id.get(plot_name));
             client_data.checkGoal()

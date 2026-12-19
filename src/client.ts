@@ -128,6 +128,7 @@ let goal_data: GoalPlot[] = [
     {plot: "subDungeonMesa", state: "nestCleared", name: "Eternal Spring Nest"},
     {plot: "ap_spire_aether", state: "weaved", name: "Trial of Aether Spire"},
     {plot: "swamp", state: "bossDefeated", name: "Trial of Cryo Spire"},
+    {plot: "hubInn", state: "nestCleared", name: "Ronan's Inn Nest"},
 ]
 
 
